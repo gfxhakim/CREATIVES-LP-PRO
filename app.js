@@ -62,6 +62,29 @@
   }
   $("#year").textContent = new Date().getFullYear();
 
+  /* ---------- Smoothness: animations run only in what is on screen ---------- */
+  if ("IntersectionObserver" in window) {
+    var offIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle("anim-off", !en.isIntersecting); });
+    }, { rootMargin: "120px 0px" });
+    $$("main > section, .footer").forEach(function (s) { offIO.observe(s); });
+  }
+  /* Neon border: a gradient square that only rotates (GPU), clipped to a thin ring. */
+  $$(".neon").forEach(function (el) {
+    var ring = document.createElement("span");
+    ring.className = "neon-ring";
+    ring.setAttribute("aria-hidden", "true");
+    ring.innerHTML = "<i></i>";
+    el.insertBefore(ring, el.firstChild);
+    var last = 0;
+    function size() {
+      var s = Math.ceil(Math.hypot(el.offsetWidth, el.offsetHeight) / 40) * 40 + 40;
+      if (s !== last) { last = s; ring.firstChild.style.width = ring.firstChild.style.height = s + "px"; }
+    }
+    size();
+    if (window.ResizeObserver) new ResizeObserver(size).observe(el); else window.addEventListener("resize", size);
+  });
+
   /* ---------- Red underline that draws itself when its title scrolls into view ---------- */
   (function () {
     var lines = $$("[data-redline]");
@@ -117,19 +140,34 @@
   sticky.hidden = false;
   function onScrollFrame() {
     ticking = false;
-    var max = root.scrollHeight - window.innerHeight;
-    root.style.setProperty("--p", max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
-    var pastPicks = picks.getBoundingClientRect().bottom < 0;
-    var on = isPhone() && pastPicks && !hideSticky.form && !hideSticky.contact;
-    sticky.classList.toggle("is-on", on);
-    sticky.setAttribute("aria-hidden", on ? "false" : "true");
-    $$("a", sticky).forEach(function (a) { a.tabIndex = on ? 0 : -1; });
-    document.body.classList.toggle("has-sticky", on);
-    waFloat.classList.toggle("is-min", isPhone() && (window.scrollY > 240 || hideSticky.form));
+    if (pageMax < 0) pageMax = root.scrollHeight - window.innerHeight;
+    var y = window.scrollY;
+    var p = pageMax > 0 ? Math.min(1, y / pageMax).toFixed(3) : "0";
+    if (p !== lastP) { lastP = p; root.style.setProperty("--p", p); }
+    var phone = isPhone();
+    var on = phone && pastPicks && !hideSticky.form && !hideSticky.contact;
+    if (on !== lastOn) {
+      lastOn = on;
+      sticky.classList.toggle("is-on", on);
+      sticky.setAttribute("aria-hidden", on ? "false" : "true");
+      $$("a", sticky).forEach(function (a) { a.tabIndex = on ? 0 : -1; });
+      document.body.classList.toggle("has-sticky", on);
+    }
+    var min = phone && (y > 240 || hideSticky.form);
+    if (min !== lastMin) { lastMin = min; waFloat.classList.toggle("is-min", min); }
   }
+  var pageMax = -1, lastP = null, lastOn = null, lastMin = null, pastPicks = false;
   function requestFrame() { if (!ticking) { ticking = true; requestAnimationFrame(onScrollFrame); } }
   window.addEventListener("scroll", requestFrame, { passive: true });
-  window.addEventListener("resize", requestFrame);
+  window.addEventListener("resize", function () { pageMax = -1; requestFrame(); });
+  window.addEventListener("load", function () { pageMax = -1; requestFrame(); });
+  if (window.ResizeObserver) new ResizeObserver(function () { pageMax = -1; }).observe(document.body);
+  if ("IntersectionObserver" in window && picks) {
+    new IntersectionObserver(function (en) {
+      pastPicks = !en[0].isIntersecting && en[0].boundingClientRect.top < 0;
+      requestFrame();
+    }).observe(picks);
+  }
   if ("IntersectionObserver" in window) {
     var zoneIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {

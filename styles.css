@@ -484,3 +484,61 @@ html:not(.js-anim) .redline::after { transform: scaleX(1); }
 .has-arrows + .micro { margin-top: 46px; }
 .how { margin-bottom: 52px; }
 @media (min-width: 760px) { .has-arrows + .micro { margin-top: 64px; } .how { margin-bottom: 70px; } }
+
+/* =====================================================================
+   Smoothness pass (60 fps on phones): only transform / opacity animate,
+   nothing animates off screen, no live blur.
+   ===================================================================== */
+.anim-off, .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }
+
+/* Neon ring: a rotating gradient square (GPU transform) clipped to a 3px ring. */
+.pick { --nr: var(--radius); }
+.card { --nr: 26px; }
+.neon::before, .neon::after { content: none !important; display: none !important; animation: none !important; }
+.pick.neon, .card.neon { background: transparent !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.neon-ring { position: absolute; inset: -3px; border-radius: calc(var(--nr) + 3px); overflow: hidden; z-index: -1; pointer-events: none; transform: translateZ(0); }
+.neon-ring i { position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; background: conic-gradient(transparent 0 40%, #0050F8 52%, #3FA2FF 60%, #fff 64%, #FFE14D 70%, #FFC61A 78%, transparent 90%); transform: translate(-50%, -50%) rotate(0deg); will-change: transform; animation: ringSpin 3.4s linear infinite; }
+.neon-ring::after { content: ""; position: absolute; inset: 3px; border-radius: var(--nr); background: #fff; }
+.pick.neon:nth-of-type(2) .neon-ring i { animation-delay: -1.7s; }
+@keyframes ringSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.pick.neon { box-shadow: 0 10px 26px rgba(0, 20, 90, .35), 0 0 18px rgba(63, 162, 255, .35); }
+.card.neon { box-shadow: 0 24px 56px rgba(0, 10, 60, .45), 0 0 30px rgba(63, 162, 255, .35), 0 0 60px rgba(255, 225, 77, .12); }
+.pick.neon:hover, .pick.neon:focus-visible { background: transparent; }
+
+/* Titles: words rise and fade in, no blur (blur repaints every frame). */
+.js-anim [data-split] .w { filter: none; }
+@keyframes wordIn { to { opacity: 1; transform: none; } }
+
+/* Pulsing glow rings: a scaled pseudo-element instead of an animated box-shadow. */
+.btn--pulse { animation: none; position: relative; isolation: isolate; }
+.btn--pulse::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: rgba(255, 225, 77, .55); animation: ringOut 2.2s ease-out infinite; will-change: transform, opacity; }
+@keyframes ringOut { 0% { transform: scale(1); opacity: .8; } 70%, 100% { transform: scale(1.12, 1.35); opacity: 0; } }
+.wa-float { animation: none !important; isolation: isolate; }
+.wa-float::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: rgba(37, 211, 102, .55); animation: ringOut 2.4s ease-out infinite; will-change: transform, opacity; }
+
+/* Headline shimmer moves a background (repaint): run it a few times, then stop. */
+.js-anim .hero__title .lat { animation-iteration-count: 3; }
+
+/* Phones: no live backdrop blur on the sticky bar, lighter arrow shadow. */
+@media (max-width: 759px) {
+  .topbar { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 68, 214, .97); }
+  .arw { filter: drop-shadow(0 0 1.5px rgba(0, 25, 110, .95)); }
+  .hero__bg i { filter: blur(40px); }
+}
+
+/* Below-the-fold sections are rendered only when they get close. */
+.contact, .footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.footer { contain-intrinsic-size: auto 300px; }
+
+@media (prefers-reduced-motion: reduce) { .neon-ring i, .btn--pulse::after, .wa-float::after { animation: none; } }
+
+/* Hero glow: soft radial gradients that only move (no blur filter, no mask over moving layers). */
+.hero__bg { background-image: none !important; -webkit-mask-image: none !important; mask-image: none !important; overflow: hidden; }
+.hero__bg::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, .13) 1px, transparent 1.4px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%); mask-image: linear-gradient(180deg, #000, transparent 75%); }
+.hero__bg i { filter: none !important; background: radial-gradient(closest-side, var(--c, #3d7bff), transparent) !important; }
+.hero__bg i:nth-child(1) { --c: #3d7bff; }
+.hero__bg i:nth-child(2) { --c: #00c2ff; }
+.hero__bg i:nth-child(3) { --c: var(--yellow); }
+/* Each animated icon gets its own small layer, so its motion never repaints the card around it. */
+.ico { will-change: transform; }
+@media (max-width: 759px) { .arw__p { animation: none; } .arw { will-change: transform; } }
