@@ -404,3 +404,4 @@ a.ccard:hover { transform: translateY(-4px); border-color: var(--yellow); backgr
 .reel.is-dragging .vid { pointer-events: none; }
 .vid.is-held .vid__frame { outline: 3px solid var(--yellow); outline-offset: 3px; box-shadow: 0 0 34px rgba(255, 225, 77, .45); }
 .reel__hint { margin-top: 4px; }
+.gal-link { margin-top: 10px; }
