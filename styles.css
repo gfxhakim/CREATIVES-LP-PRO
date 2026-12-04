@@ -303,3 +303,89 @@ a.ccard:hover { transform: translateY(-4px); border-color: var(--yellow); backgr
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Animated line icons (replace the emojis) ---------- */
+.ico { width: 1em; height: 1em; display: inline-block; vertical-align: -.15em; overflow: visible; }
+.ico * { transform-box: fill-box; transform-origin: center; }
+.ico--in { width: 1.15em; height: 1.15em; color: var(--yellow); margin-inline: .1em; }
+.ico--title { width: .95em; height: .95em; vertical-align: -.1em; }
+.pick__ic .ico { width: 30px; height: 30px; color: var(--yellow); }
+.gift__ic .ico { width: 34px; height: 34px; color: var(--yellow); }
+.choice__in i .ico { width: 26px; height: 26px; color: var(--yellow); }
+.ccard__ic .ico { width: 34px; height: 34px; color: var(--yellow); }
+.end__ic .ico { width: 40px; height: 40px; }
+.end__ic--ok .ico { color: var(--ink); }
+.meter__gift .ico { width: 26px; height: 26px; color: var(--yellow); }
+.btn .ico--in { color: currentColor; }
+.vid__sound .ico { width: 22px; height: 22px; }
+.vid__sound .is-on, .vid__sound.is-sound .is-off { display: none; }
+.vid__sound.is-sound .is-on { display: inline-block; }
+
+.a-blink   { animation: icoBlink 1.6s steps(2, jump-none) infinite; }
+.a-eyes    { animation: icoEyes 4s ease-in-out infinite; }
+.a-clap    { transform-origin: 3px 10px !important; transform-box: view-box !important; animation: icoClap 1.8s ease-in-out infinite; }
+.a-lid     { animation: icoLid 2.2s ease-in-out infinite; }
+.a-rocket  { animation: icoRocket 1.4s ease-in-out infinite; }
+.a-flame   { animation: icoFlame .35s ease-in-out infinite alternate; }
+.a-flash   { animation: icoFlash 1.6s ease-in-out infinite; }
+.a-wobble  { animation: icoWobble 2s ease-in-out infinite; }
+.a-roll    { animation: icoRoll 2s ease-in-out infinite; }
+.a-sway    { transform-origin: top center !important; animation: icoSway 2.4s ease-in-out infinite; }
+.a-turn    { animation: icoTurn 2.4s ease-in-out infinite; }
+.a-steam   { animation: icoSteam 1.8s ease-in-out infinite; }
+.a-light   { animation: icoLight 2.4s ease-in-out infinite; }
+.a-twinkle { animation: icoTwinkle 1.8s ease-in-out infinite; }
+.a-twinkle2 { animation: icoTwinkle 1.8s ease-in-out .9s infinite; }
+.a-flicker { transform-origin: bottom center !important; animation: icoFlicker .9s ease-in-out infinite alternate; }
+.a-tick    { stroke-dasharray: 12; animation: icoDraw 2.4s ease-in-out infinite; }
+.a-dots    { animation: icoBlink 1.2s steps(2, jump-none) infinite; }
+.a-look    { animation: icoLook 3s ease-in-out infinite; }
+.a-ring    { animation: icoRing 2s ease-in-out infinite; }
+.a-bob     { animation: icoBob 2s ease-in-out infinite; }
+.a-bounce  { animation: icoBounce 1.6s ease-in-out infinite; }
+.a-shackle { animation: icoShackle 2.6s ease-in-out infinite; }
+.a-nudge   { animation: icoNudge 1.3s ease-in-out infinite; }
+.a-draw    { stroke-dasharray: 16; animation: icoDraw 2.4s ease-in-out infinite; }
+.a-down    { animation: icoDown 1.2s ease-in-out infinite; }
+.a-wave    { animation: icoBlink 1s steps(2, jump-none) infinite; }
+
+@keyframes icoBlink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes icoEyes { 0%, 44%, 52%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
+@keyframes icoClap { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-16deg); } 80% { transform: rotate(0); } }
+@keyframes icoLid { 0%, 70%, 100% { transform: translateY(0) rotate(0); } 80% { transform: translateY(-3px) rotate(-6deg); } 90% { transform: translateY(-1px) rotate(4deg); } }
+@keyframes icoRocket { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes icoFlame { from { transform: scaleY(.6); opacity: .6; } to { transform: scaleY(1.25); opacity: 1; } }
+@keyframes icoFlash { 0%, 80%, 100% { opacity: 1; transform: scale(1); } 85% { opacity: .3; } 90% { opacity: 1; transform: scale(1.15); } }
+@keyframes icoWobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+@keyframes icoRoll { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(2.5px); } }
+@keyframes icoSway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(3deg); } }
+@keyframes icoTurn { 0%, 55%, 100% { transform: rotate(0); } 70% { transform: rotate(-25deg); } 85% { transform: rotate(10deg); } }
+@keyframes icoSteam { 0% { transform: translateY(2px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-2px); opacity: 0; } }
+@keyframes icoLight { 0%, 100% { fill-opacity: .15; } 50% { fill-opacity: .9; } }
+@keyframes icoTwinkle { 0%, 100% { transform: scale(.75) rotate(0); opacity: .6; } 50% { transform: scale(1.1) rotate(20deg); opacity: 1; } }
+@keyframes icoFlicker { from { transform: scale(.94, .9) skewX(-3deg); } to { transform: scale(1.04, 1.06) skewX(3deg); } }
+@keyframes icoDraw { 0% { stroke-dashoffset: 16; } 40%, 100% { stroke-dashoffset: 0; } }
+@keyframes icoLook { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@keyframes icoRing { 0%, 50%, 100% { transform: rotate(0); } 55%, 65%, 75% { transform: rotate(-14deg); } 60%, 70% { transform: rotate(14deg); } }
+@keyframes icoBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes icoBounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-4px); } 60% { transform: translateY(0); } 70% { transform: translateY(-1.5px); } }
+@keyframes icoShackle { 0%, 60%, 100% { transform: translateY(0); } 75% { transform: translateY(-2.5px); } }
+@keyframes icoNudge { 0%, 100% { transform: translateY(1.5px); } 50% { transform: translateY(-1.5px); } }
+@keyframes icoDown { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+
+/* ---------- Neon light running around the cards where visitors act ---------- */
+@property --neon-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.neon { position: relative; isolation: isolate; }
+.neon::before, .neon::after {
+  content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2.5px; pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--neon-a), transparent 0 55%, rgba(0, 229, 255, .9) 68%, #fff 75%, var(--yellow) 82%, transparent 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: neonSpin 3.2s linear infinite;
+}
+.neon::after { filter: blur(7px); opacity: .9; padding: 4px; }
+.pick.neon:nth-of-type(2)::before, .pick.neon:nth-of-type(2)::after { animation-delay: -1.6s; }
+.card.neon::before, .card.neon::after { padding: 3px; animation-duration: 4s; }
+.card.neon { box-shadow: 0 30px 70px rgba(0, 10, 60, .5), 0 0 34px rgba(0, 229, 255, .18); }
+@keyframes neonSpin { to { --neon-a: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .neon::before, .neon::after { animation: none; } }

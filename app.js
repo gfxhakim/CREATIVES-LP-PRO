@@ -204,7 +204,7 @@
       var b = $(".vid__sound", wrap(v));
       b.setAttribute("aria-pressed", on ? "true" : "false");
       b.setAttribute("aria-label", on ? T.sound_off : T.sound_on);
-      b.textContent = on ? "🔊" : "🔇";
+      b.classList.toggle("is-sound", on);
     }
     vids.forEach(function (v) {
       v.muted = true;
