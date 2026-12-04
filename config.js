@@ -15,8 +15,8 @@ window.GOOPUB_CONFIG = {
   //    Phone numbers in international format, digits only: 213 + the number without its first 0.
   //    Example: 0661 23 45 67 is written "213661234567".
   CONTACT: {
-    whatsapp: "",       // the WhatsApp number that receives the chats. Empty = no WhatsApp buttons at all.
-    phone: "",          // the number people call
+    whatsapp: "+213553518128",       // the WhatsApp number that receives the chats. Empty = no WhatsApp buttons at all.
+    phone: "0553518128",          // the number people call
     phoneDisplay: "",   // how that number is written on the page, e.g. "0661 23 45 67"
     email: "",
     instagram: "",      // full link, e.g. "https://instagram.com/yourpage"
