@@ -18,11 +18,11 @@ window.GOOPUB_CONFIG = {
     whatsapp: "+213553518128",       // the WhatsApp number that receives the chats. Empty = no WhatsApp buttons at all.
     phone: "0553518128",          // the number people call
     phoneDisplay: "",   // how that number is written on the page, e.g. "0661 23 45 67"
-    email: "",
+    email: "overallwork16@gmail.com",
     instagram: "",      // full link, e.g. "https://instagram.com/yourpage"
     facebook: "",
     tiktok: "",
-    address: "we work remotely.",        // city or address, e.g. "الجزائر العاصمة"
+    address: "we work remotely",        // city or address, e.g. "الجزائر العاصمة"
     hours: "24h/7j"           // e.g. "من السبت للخميس · 9:00 – 18:00"
   },
 
