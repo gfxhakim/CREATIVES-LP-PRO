@@ -405,3 +405,50 @@ a.ccard:hover { transform: translateY(-4px); border-color: var(--yellow); backgr
 .vid.is-held .vid__frame { outline: 3px solid var(--yellow); outline-offset: 3px; box-shadow: 0 0 34px rgba(255, 225, 77, .45); }
 .reel__hint { margin-top: 4px; }
 .gal-link { margin-top: 10px; }
+
+/* ---------- Red underline drawn on scroll (form title) ---------- */
+.redline { position: relative; display: inline-block; }
+.redline::after { content: ""; position: absolute; inset-inline: -2%; bottom: -.08em; height: .14em; border-radius: 99px; background: #FF2D2D; box-shadow: 0 0 12px rgba(255, 45, 45, .55); transform: scaleX(0); transform-origin: right center; transition: transform 1s cubic-bezier(.65, 0, .25, 1) .5s; }
+.redline.is-drawn::after { transform: scaleX(1); }
+html:not(.js-anim) .redline::after { transform: scaleX(1); }
+
+/* ---------- White action cards: hero question cards + the form card ---------- */
+.pick.neon, .card.neon { background: #fff; color: var(--ink); border-color: rgba(0, 80, 248, .18); }
+.pick.neon .lat, .card.neon .lat { color: var(--blue-d); background: linear-gradient(transparent 58%, rgba(255, 225, 77, .85) 58%); padding-inline: .08em; border-radius: 3px; }
+.pick.neon:hover, .pick.neon:focus-visible { background: #fff; border-color: var(--blue); box-shadow: 0 16px 34px rgba(0, 10, 60, .35); }
+.pick.neon .pick__txt small { color: #3b4566; }
+.pick.neon .pick__ic { background: rgba(0, 80, 248, .1); }
+.pick.neon .pick__ic .ico { color: var(--blue); }
+.card.neon { box-shadow: 0 30px 70px rgba(0, 10, 60, .45), 0 0 40px rgba(0, 120, 255, .25); }
+.card.neon .meter__count, .card.neon .step__hint { color: #4a5578; }
+.card.neon .meter__bar { background: rgba(0, 80, 248, .12); }
+.card.neon .meter__gift .ico, .card.neon .meter__label .ico--in { color: var(--blue); }
+.card.neon .bonus { background: rgba(255, 225, 77, .25); border-color: var(--yellow-d); color: var(--ink); }
+.card.neon .bonus .ico--in { color: var(--blue); }
+.card.neon .choice__in { background: #F2F6FF; border-color: rgba(0, 80, 248, .2); color: var(--ink); }
+.card.neon .choice__in small { color: #4a5578; }
+.card.neon .choice__in i .ico { color: var(--blue); }
+.card.neon .choice:hover .choice__in { border-color: var(--blue); }
+.card.neon .choice input:checked + .choice__in { background: var(--blue); border-color: var(--blue); color: #fff; }
+.card.neon .choice input:checked + .choice__in small { color: rgba(255, 255, 255, .9); }
+.card.neon .choice input:checked + .choice__in .lat { color: #fff; background: none; }
+.card.neon .choice input:checked + .choice__in i .ico { color: var(--yellow); }
+.card.neon .choice input:focus-visible + .choice__in { outline-color: var(--blue); }
+.card.neon .field input { background: #F2F6FF; border-color: rgba(0, 80, 248, .25); }
+.card.neon .field input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0, 80, 248, .18); }
+.card.neon .field__err { color: #d62828; }
+.card.neon .micro, .card.neon .micro--form { color: #4a5578; }
+.card.neon .micro .ico--in { color: var(--blue); }
+.card.neon .btn--ghost { color: #4a5578; }
+.card.neon .btn--ghost:hover { color: var(--blue); }
+.card.neon .btn--line { color: var(--blue-d); border-color: rgba(0, 80, 248, .45); }
+.card.neon .end__ic:not(.end__ic--ok) { background: rgba(0, 80, 248, .1); color: var(--blue); }
+.card.neon .step--end p { color: #3b4566; }
+.card.neon .btn:focus-visible, .card.neon a:focus-visible, .card.neon button:focus-visible { outline-color: var(--blue); }
+
+/* Neon: shining blue and yellow */
+.neon::before, .neon::after {
+  background: conic-gradient(from var(--neon-a), transparent 0 40%, #0050F8 52%, #3FA2FF 60%, #fff 64%, #FFE14D 70%, #FFC61A 78%, transparent 90%);
+}
+.neon::before { padding: 3px; }
+.neon::after { filter: blur(9px); opacity: 1; padding: 5px; }

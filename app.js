@@ -62,6 +62,19 @@
   }
   $("#year").textContent = new Date().getFullYear();
 
+  /* ---------- Red underline that draws itself when its title scrolls into view ---------- */
+  (function () {
+    var lines = $$("[data-redline]");
+    if (!lines.length) return;
+    if (!("IntersectionObserver" in window)) { lines.forEach(function (l) { l.classList.add("is-drawn"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-drawn"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.9 });
+    lines.forEach(function (l) { io.observe(l); });
+  })();
+
   /* ---------- Scroll reveal + word-by-word titles ---------- */
   if (animated) {
     var revealIO = new IntersectionObserver(function (entries) {
