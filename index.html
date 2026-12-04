@@ -26,6 +26,9 @@
       var ok = 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
       if (ok) d.classList.add('js-anim');
       setTimeout(function () { if (!window.__goopubReady) d.classList.remove('js-anim'); }, 4000);
+      /* Animated logo: the still logos are held back only while logo.js is on its way. If it is late or fails, they are simply shown. */
+      if (ok) d.classList.add('js-logo');
+      setTimeout(function () { if (!window.__goopubLogo) d.classList.remove('js-logo'); }, 3000);
     })(document.documentElement);
 
     /* Meta Pixel. It loads only when META_PIXEL_ID is filled in config.js. PageView fires here on load. */
@@ -45,7 +48,7 @@
 
 <header class="topbar">
   <div class="wrap topbar__in">
-    <a href="#top" class="topbar__logo" aria-label="GooPub Creative Agency"><img src="assets/mark-white.png" alt="" width="48" height="34"><span dir="ltr">GooPub</span></a>
+    <a href="#top" class="topbar__logo" aria-label="GooPub Creative Agency"><span class="logo" data-logo="mark"><img src="assets/mark-white.png" alt="" width="48" height="34"></span><span dir="ltr">GooPub</span></a>
     <a href="#qualify" class="btn btn--small btn--yellow" data-scroll>اطلب عرضك <span class="arr" aria-hidden="true">←</span></a>
   </div>
 </header>
@@ -339,7 +342,7 @@
 </main>
 
 <footer class="footer">
-  <img src="assets/logo-white.png" alt="GooPub Creative Agency" class="footer__logo" width="320" height="258" loading="lazy">
+  <span class="logo footer__logo" data-logo="lockup"><img src="assets/logo-white.png" alt="GooPub Creative Agency" width="320" height="258" loading="lazy"></span>
   <p dir="ltr">© <span id="year"></span> GooPub Creative Agency</p>
 </footer>
 
@@ -355,6 +358,7 @@
 </div>
 
 <script type="application/json" id="i18n">{"progress": "السؤال {i} من {n}", "progress_last": "آخر خطوة", "progress_done": "تمّ", "gift_label": "كل جواب يقرّبك للهدية تاعك <svg class=\"ico ico--gift ico--in\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"10\" rx=\"1.5\"/><path d=\"M12 11v10\"/><g class=\"a-lid\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"4\" rx=\"1\"/><path d=\"M12 7c-1.5-4-6-4-5-1.5S12 7 12 7zM12 7c1.5-4 6-4 5-1.5S12 7 12 7z\"/><\/g><\/svg>", "gift_done": "<svg class=\"ico ico--gift ico--in\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"10\" rx=\"1.5\"/><path d=\"M12 11v10\"/><g class=\"a-lid\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"4\" rx=\"1\"/><path d=\"M12 7c-1.5-4-6-4-5-1.5S12 7 12 7zM12 7c1.5-4 6-4 5-1.5S12 7 12 7z\"/><\/g><\/svg> الهدية تاعك تحلّت! خلّي رقمك برك وهي ليك", "bonus_statics": "<svg class=\"ico ico--gift ico--in\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"10\" rx=\"1.5\"/><path d=\"M12 11v10\"/><g class=\"a-lid\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"4\" rx=\"1\"/><path d=\"M12 7c-1.5-4-6-4-5-1.5S12 7 12 7zM12 7c1.5-4 6-4 5-1.5S12 7 12 7z\"/><\/g><\/svg> تدّي باطل: {n} <b class=\"lat\" dir=\"ltr\">static ads<\/b>", "bonus_landing_one": " + <b class=\"lat\" dir=\"ltr\">landing page<\/b> وحدة", "bonus_landing_many": " + {n} <b class=\"lat\" dir=\"ltr\">landing pages<\/b>", "sending_btn": "راه يتبعث...", "wa_prefill": "السلام عليكم، حبّيت نسقسي على العرض تاع الـ creatives والـ static ads الباطل.", "wa_lead_intro": "السلام عليكم، حبّيت نطلب creatives. هاذو المعلومات تاعي:", "sound_on": "شغّل الصوت", "sound_off": "طفّي الصوت", "submit_html": "عيّطولي وحضّرولي الهدية تاعي <svg class=\"ico ico--gift ico--in\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"10\" rx=\"1.5\"/><path d=\"M12 11v10\"/><g class=\"a-lid\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"4\" rx=\"1\"/><path d=\"M12 7c-1.5-4-6-4-5-1.5S12 7 12 7zM12 7c1.5-4 6-4 5-1.5S12 7 12 7z\"/><\/g><\/svg>"}</script>
+<script src="logo.js" async onerror="document.documentElement.classList.remove('js-logo')"></script>
 <script src="app.js"></script>
 </body>
 </html>

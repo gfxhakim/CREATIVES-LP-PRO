@@ -35,5 +35,9 @@ window.GOOPUB_CONFIG = {
     "6-15":  { statics: true, landings: false },
     "16-30": { statics: true, landings: true },
     "30+":   { statics: true, landings: true }
-  }
+  },
+
+  // 5) Animated logo (top bar and footer): how many seconds the finished logo rests before it plays again.
+  //    0 = it plays once when the page opens (and after each restart), then stays still. No loop.
+  LOGO_REST_SECONDS: 8
 };
