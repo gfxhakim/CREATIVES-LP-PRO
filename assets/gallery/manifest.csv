@@ -1,0 +1,21 @@
+slug,niche,type,original_name,drive_folder,size_mb,duration_s
+books-ugc-03,books,ugc,A1V22.mp4,BOOKS/AI UGC,2.31,36.4
+books-ugc-07,books,ugc,S1UGC.mp4,BOOKS/AI UGC,3.05,37.5
+books-edit-02,books,edit,A1V2.mp4,BOOKS/SIMPLE EDITING,2.38,35.3
+books-edit-09,books,edit,A3S3.mp4,BOOKS/SIMPLE EDITING,2.61,37.3
+supplements-ugc-02,supplements,ugc,C1.mp4,COMPLIMENT ALIMENTAIRE/AI UGC,2.4,32.7
+supplements-ugc-05,supplements,ugc,C2A3S2.mp4,COMPLIMENT ALIMENTAIRE/AI UGC,3.69,41.2
+supplements-ugc-10,supplements,ugc,S10.mp4,COMPLIMENT ALIMENTAIRE/AI UGC,2.21,77.8
+supplements-edit-01,supplements,edit,S7.mp4,COMPLIMENT ALIMENTAIRE/SIMPLE EDITING,4.88,36.5
+supplements-edit-03,supplements,edit,V1.mp4,COMPLIMENT ALIMENTAIRE/SIMPLE EDITING,2.95,28.0
+cosmetics-ugc-03,cosmetics,ugc,A1V2.mp4,COSMETICS/AI UGC,1.78,21.0
+cosmetics-ugc-05,cosmetics,ugc,A2S3.mp4,COSMETICS/AI UGC,3.81,48.9
+cosmetics-ugc-13,cosmetics,ugc,A6S1.mp4,COSMETICS/AI UGC,3.59,40.4
+cosmetics-ugc-17,cosmetics,ugc,C1A5.mp4,COSMETICS/AI UGC,4.35,53.6
+cosmetics-edit-01,cosmetics,edit,A1V1.mp4,COSMETICS/SIMPLE EDITING,2.2,26.8
+cosmetics-edit-03,cosmetics,edit,A3V2.mp4,COSMETICS/SIMPLE EDITING,1.2,20.1
+cosmetics-edit-17,cosmetics,edit,S2.mp4,COSMETICS/SIMPLE EDITING,2.35,57.3
+other-ugc-02,other,ugc,A1S1.mp4,OTHER PRODUCTS/AI UGC,3.33,27.5
+other-ugc-03,other,ugc,C3U.mp4,OTHER PRODUCTS/AI UGC,3.53,39.6
+other-edit-02,other,edit,C1E.mp4,OTHER PRODUCTS/SIMPLE EDITING,2.87,31.8
+other-edit-03,other,edit,C2E.mp4,OTHER PRODUCTS/SIMPLE EDITING,2.53,32.1
