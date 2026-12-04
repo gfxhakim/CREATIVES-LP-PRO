@@ -5,7 +5,7 @@
 window.GOOPUB_CONFIG = {
   // 1) Paste the Google Apps Script Web App URL here (see README, "Connect the Google Sheet").
   //    Leave it empty and the form still works, but leads are only kept in the visitor's browser.
-  SHEET_WEBAPP_URL: "",
+  SHEET_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbxpWRfSkheOD8LAAGIX1hSZ97gKWQ6CDS8E6r98-l3hkc69KA8Ucb8MtRyX5FgO0DLWLQ/exec",
 
   // 2) Contact details shown in section 3. Phone numbers in international format, digits only.
   CONTACT: {
