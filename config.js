@@ -22,8 +22,8 @@ window.GOOPUB_CONFIG = {
     instagram: "",      // full link, e.g. "https://instagram.com/yourpage"
     facebook: "",
     tiktok: "",
-    address: "",        // city or address, e.g. "الجزائر العاصمة"
-    hours: ""           // e.g. "من السبت للخميس · 9:00 – 18:00"
+    address: "we work remotely.",        // city or address, e.g. "الجزائر العاصمة"
+    hours: "24h/7j"           // e.g. "من السبت للخميس · 9:00 – 18:00"
   },
 
   // 4) Free gifts shown in the form as soon as the visitor picks a quantity.
