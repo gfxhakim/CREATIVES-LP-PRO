@@ -185,6 +185,94 @@
   })();
 
   /* ------------------------------------------------------------------
+     Portfolio strip: drifts left slowly (slower than the logos) and loops.
+     Hover (mouse) pauses it; a tap on a video holds it there so it can be
+     watched, a second tap lets it move again. It can also be dragged.
+  ------------------------------------------------------------------ */
+  (function () {
+    var box = $("#reel");
+    if (!box) return;
+    var track = $(".reel__track", box);
+    if (!animated || !window.requestAnimationFrame) { box.classList.add("is-static"); return; }
+    var originals = $$(".vid", track);
+    var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    function measure() { return originals.reduce(function (w, f) { return w + f.getBoundingClientRect().width + gap; }, 0); }
+    var setWidth = measure();
+    if (!setWidth) { box.classList.add("is-static"); return; }
+    var widest = Math.max(window.screen ? screen.width : 0, box.clientWidth, 1400);
+    var copies = Math.ceil(widest / setWidth) + 1;
+    for (var c = 0; c < copies; c++) {
+      originals.forEach(function (f) {
+        var clone = f.cloneNode(true);
+        clone.setAttribute("data-clone", "");
+        clone.setAttribute("aria-hidden", "true");
+        $$("button", clone).forEach(function (b) { b.tabIndex = -1; });
+        track.appendChild(clone);
+      });
+    }
+    var BASE = 16;    // px per second (logos move at 34)
+    var x = 0, boost = 0, lastY = window.scrollY, lastT = 0, visible = false, raf = 0;
+    var hover = false, held = null, drag = null;
+    window.__reelHold = function (fig) {         // used by the video code below
+      if (held) held.classList.remove("is-held");
+      held = fig && fig !== held ? fig : null;
+      if (held) held.classList.add("is-held");
+    };
+    window.__reelHeld = function () { return held; };
+    function wrapX() {
+      if (x <= -setWidth) x += setWidth;
+      if (x > 0) x -= setWidth;
+    }
+    function frame(t) {
+      raf = 0;
+      if (!visible) return;
+      var dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0;
+      lastT = t;
+      if (!hover && !held && !drag) x -= BASE * dt + boost * 0.12;
+      boost *= 0.85;
+      wrapX();
+      track.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)";
+      raf = requestAnimationFrame(frame);
+    }
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY, dy = y - lastY;
+      lastY = y;
+      if (dy > 0) boost = Math.min(60, boost + dy * 0.3);
+    }, { passive: true });
+    box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
+    box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hover = false; });
+    box.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      drag = { x0: e.clientX, y0: e.clientY, start: x, moved: false, id: e.pointerId };
+    });
+    box.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x0;
+      if (!drag.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - drag.y0)) {
+        drag.moved = true;
+        box.classList.add("is-dragging");
+        try { box.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (drag.moved) { x = drag.start + dx; wrapX(); }
+    });
+    function endDrag() {
+      if (!drag) return;
+      var moved = drag.moved;
+      drag = null;
+      box.classList.remove("is-dragging");
+      if (moved) box.__justDragged = Date.now();
+    }
+    box.addEventListener("pointerup", endDrag);
+    box.addEventListener("pointercancel", endDrag);
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      lastT = 0;
+      if (visible && !raf) raf = requestAnimationFrame(frame);
+    }, { rootMargin: "80px 0px" }).observe(box);
+    window.addEventListener("resize", function () { setWidth = measure() || setWidth; });
+  })();
+
+  /* ------------------------------------------------------------------
      Portfolio videos: each one loads and plays (muted) when it scrolls
      into view, and pauses when it leaves. A button turns the sound on.
   ------------------------------------------------------------------ */
@@ -213,8 +301,19 @@
         vids.forEach(function (o) { if (o !== v) setSound(o, false); });
         setSound(v, turnOn);
         if (turnOn) play(v);
+        if (window.__reelHold) {
+          var isHeld = window.__reelHeld() === wrap(v);
+          if (turnOn !== isHeld) window.__reelHold(wrap(v));
+        }
       });
-      $(".vid__play", wrap(v)).addEventListener("click", function () { play(v); });
+      $(".vid__play", wrap(v)).addEventListener("click", function (e) { e.stopPropagation(); play(v); if (window.__reelHold && window.__reelHeld() !== wrap(v)) window.__reelHold(wrap(v)); });
+      wrap(v).addEventListener("click", function (e) {
+        if (!window.__reelHold || e.target.closest("button")) return;
+        var box = $("#reel");
+        if (box && box.__justDragged && Date.now() - box.__justDragged < 300) return;
+        window.__reelHold(wrap(v));
+        if (window.__reelHeld() === wrap(v)) play(v);
+      });
     });
     if (!("IntersectionObserver" in window) || saveData) {
       vids.forEach(function (v) { wrap(v).classList.add("needs-tap"); });
