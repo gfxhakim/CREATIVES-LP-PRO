@@ -41,6 +41,11 @@ function doPost(e) {
     if (p.company_site) return json({ ok: true });
     if (!clean(p.phone)) return json({ ok: false, error: 'missing phone' });
 
+    // The page may send the same lead twice if the first answer could not be read: keep only one.
+    var cache = CacheService.getScriptCache();
+    var id = clean(p.lead_id);
+    if (id && cache.get('lead_' + id)) return json({ ok: true, duplicate: true });
+
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sheet = getSheet(ss);
     var now = Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd HH:mm');
@@ -56,6 +61,7 @@ function doPost(e) {
     range.setNumberFormat('@');
     range.setValues([values.map(asText)]);
     SpreadsheetApp.flush();
+    if (id) cache.put('lead_' + id, '1', 21600);
 
     notify(values);
     return json({ ok: true });

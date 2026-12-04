@@ -24,11 +24,17 @@
   }
 
   /* ---------- Contact details + WhatsApp links ---------- */
-  var waNumber = String(C.whatsapp || "").replace(/\D/g, "");
+  function intl(v) {
+    var d = String(v || "").replace(/\D/g, "");
+    if (d.indexOf("00") === 0) d = d.slice(2);
+    if (d.charAt(0) === "0") d = "213" + d.slice(1);
+    return d;
+  }
+  var waNumber = intl(C.whatsapp);
   function waUrl(text) {
     return waNumber ? "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(text || "") : "#contact";
   }
-  if (C.phone && !C.phoneDisplay) C.phoneDisplay = "+" + String(C.phone).replace(/\D/g, "");
+  if (C.phone && !C.phoneDisplay) C.phoneDisplay = String(C.phone).trim();
   $$("[data-val]").forEach(function (el) { el.textContent = C[el.getAttribute("data-val")] || ""; });
   // Anything left empty in config.js is not shown: no dead buttons, no made-up contact details.
   $$("[data-wa]").forEach(function (el) {
@@ -36,7 +42,7 @@
     el.href = waUrl(T.wa_prefill);
     el.addEventListener("click", function () { track("Contact", { content_name: "whatsapp", content_category: el.id || "contact_card" }); });
   });
-  var links = { phone: C.phone ? "tel:+" + String(C.phone).replace(/\D/g, "") : "", email: C.email ? "mailto:" + C.email : "" };
+  var links = { phone: C.phone ? "tel:+" + intl(C.phone) : "", email: C.email ? "mailto:" + C.email : "" };
   $$("[data-contact]").forEach(function (el) {
     var kind = el.getAttribute("data-contact");
     if (!links[kind]) { el.hidden = true; return; }
@@ -403,6 +409,7 @@
       utm_campaign: q.get("utm_campaign") || "",
       utm_content: q.get("utm_content") || "",
       page: location.href.split(/[?#]/)[0],
+      lead_id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
       company_site: form.elements.company_site.value      // spam trap, always empty for real visitors
     };
   }
@@ -424,10 +431,20 @@
     }
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    function blind() {
+      // The script ignores a second copy with the same lead_id, so this can never double a row.
+      return fetch(url, { method: "POST", mode: "no-cors", body: new URLSearchParams(lead), keepalive: true });
+    }
     return fetch(url, { method: "POST", body: new URLSearchParams(lead), signal: ctrl ? ctrl.signal : undefined })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { clearTimeout(timer); if (!j || j.ok !== true) throw new Error((j && j.error) || "not saved"); })
-      .catch(function (err) { clearTimeout(timer); throw err; });
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        clearTimeout(timer);
+        var j = null;
+        try { j = JSON.parse(txt); } catch (e) {}
+        if (j && j.ok === true) return;
+        if (j && j.ok === false) throw new Error(j.error || "not saved");
+        return blind();                                    // answer was not JSON: send once more blindly
+      }, function () { clearTimeout(timer); return blind(); });
   }
   function leadMessage(lead) {
     return [
