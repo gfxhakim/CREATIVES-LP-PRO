@@ -9,7 +9,7 @@ window.GOOPUB_CONFIG = {
 
   // 2) Meta (Facebook) Pixel ID: the 15 or 16 digit number from Events Manager (see README, "Meta Pixel").
   //    While this is empty, no pixel loads.
-  META_PIXEL_ID: "",
+  META_PIXEL_ID: "1713886677029093",
 
   // 3) Contact details. Anything left as "" is simply not shown on the page.
   //    Phone numbers in international format, digits only: 213 + the number without its first 0.
